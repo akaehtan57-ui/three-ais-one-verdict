@@ -158,6 +158,7 @@
   .how p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
   footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--faint);font-size:13px;line-height:1.7}
   footer strong{color:var(--muted)}
+  footer a{color:#d9a94a}
 
   @media (max-width:860px){
     .bench,.keys-grid,.how{grid-template-columns:1fr}
@@ -188,7 +189,7 @@
   <section class="console" aria-label="Ask a question">
     <label class="q-label" for="question">Put a question to the bench</label>
     <div class="q-row">
-      <textarea id="question" rows="2" maxlength="600" placeholder="e.g. Is pineapple on pizza a crime against cuisine?"></textarea>
+      <textarea id="question" rows="2" maxlength="600" placeholder="e.g. Is pineapple on pizza a crime against cuisine?" aria-describedby="askHint"></textarea>
       <button id="ask" type="button">Ask all three</button>
     </div>
     <div class="examples">
@@ -198,6 +199,7 @@
       <button class="chip" type="button" data-q="Should remote work be the default for office jobs?">🏠 Remote work by default?</button>
       <button class="chip" type="button" data-q="Will AI agents replace most knowledge-work jobs within five years?">🤖 AI agents replacing jobs?</button>
     </div>
+    <p class="hint" id="askHint" style="margin:8px 0 0">Press Enter to ask all three · Shift+Enter for a new line</p>
     <div class="console-foot">
       <div class="mode">
         <span class="mode-badge" id="modeBadge">DEMO MODE</span>
@@ -298,6 +300,7 @@
 
   <footer>
     <strong>Built for Merry Shipmas · Fetch.ai challenge</strong><br>
+    Prefer chat? Hire the same bench as an agent on <a href="https://asi1.ai/ai/agent1qg835k7jsv6kjartl5366jtzfxy37hjsqupavcju8lgsa56s53tjvl95zx6" target="_blank" rel="noopener">ASI:One</a> — no API keys needed there.<br>
     Demo answers are pre-written samples, clearly labelled — live answers come only from your own API keys, called straight from your browser.
   </footer>
 </div>
@@ -620,7 +623,7 @@
 
   $("#ask").addEventListener("click", ask);
   $("#question").addEventListener("keydown", function(e){
-    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask();
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); ask(); }
   });
   document.querySelectorAll(".chip").forEach(function(chip){
     chip.addEventListener("click", function(){
